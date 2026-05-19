@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>股民SBTI · MBTI过时了，你在股市里是哪种SB？</title>
+<meta name="description" content="12 道题，测出你在股市里的 SBTI 股民人格。娱乐向测试，不构成任何投资建议。">
+<meta property="og:title" content="股民SBTI · MBTI过时了，你在股市里是哪种SB？">
+<meta property="og:description" content="12 道题，4 个维度，16 种股民人格。测完可能比看账户还扎心。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0e12'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' font-family='Arial' fill='%23ef3b3b'%3ESB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=JetBrains+Mono:wght@400;700;800&family=ZCOOL+QingKe+HuangYou&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --bg:#0a0e12;
+    --bg-2:#12171d;
+    --ink:#e8ddc8;
+    --ink-dim:#8b8578;
+    --red:#ef3b3b;
+    --green:#22a06b;
+    --gold:#d4a84b;
+    --line:#2a2f36;
+    --paper:#f2ead7;
+    --stamp:#c73030;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Noto Serif SC','Songti SC','Noto Serif CJK SC',serif;min-height:100vh;overflow-x:hidden}
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at 20% 0%, rgba(239,59,59,0.08), transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(34,160,107,0.06), transparent 50%);
+  }
+
+  .ticker{
+    position:sticky;top:0;z-index:10;
+    background:#000;border-bottom:1px solid var(--line);
+    overflow:hidden;white-space:nowrap;
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    padding:8px 0;
+  }
+  .ticker-track{display:inline-block;padding-left:100%;animation:scroll 50s linear infinite}
+  .ticker span{margin-right:40px;color:var(--ink-dim)}
+  .ticker .up{color:var(--red)}
+  .ticker .down{color:var(--green)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+
+  .wrap{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:40px 24px 80px}
+
+  .masthead{
+    border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);
+    padding:18px 0;margin-bottom:36px;
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-dim);
+    letter-spacing:0.1em;text-transform:uppercase;
+  }
+  .masthead .mid{color:var(--ink);letter-spacing:0.3em}
+
+  /* ===== 开始页（精简版） ===== */
+  .hero{text-align:center;padding:40px 0 20px}
+  .hero .kicker{
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    color:var(--ink-dim);letter-spacing:0.3em;margin-bottom:28px;
+  }
+  .hero h1{
+    font-family:'ZCOOL QingKe HuangYou',serif;
+    font-size:clamp(52px,10vw,120px);line-height:0.95;
+    letter-spacing:-0.01em;margin-bottom:24px;
+  }
+  .hero h1 .mbti{
+    display:inline-block;position:relative;color:var(--ink-dim);
+  }
+  .hero h1 .mbti::after{
+    content:"";position:absolute;left:-4%;right:-4%;top:50%;height:6px;
+    background:var(--red);transform:rotate(-3deg);
+  }
+  .hero h1 .sbti{color:var(--red);display:block;margin-top:8px}
+  .hero h1 .sbti .sb{background:var(--red);color:#000;padding:0 12px}
+  .hero .q{
+    font-size:clamp(18px,3vw,26px);font-weight:700;color:var(--ink);
+    margin-top:36px;margin-bottom:40px;line-height:1.6;
+  }
+  .hero .q .h{color:var(--red)}
+
+  .start-btn{
+    background:var(--red);color:#000;border:none;cursor:pointer;
+    padding:24px 52px;font-family:'ZCOOL QingKe HuangYou',serif;font-size:28px;
+    letter-spacing:0.08em;transition:transform 0.2s,box-shadow 0.2s;
+    box-shadow:6px 6px 0 var(--ink);
+  }
+  .start-btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+  .start-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .start-btn .arrow{font-family:'JetBrains Mono',monospace;margin-left:8px}
+
+  .disclaimer{
+    margin-top:40px;font-family:'JetBrains Mono',monospace;font-size:11px;
+    color:var(--ink-dim);line-height:1.9;
+  }
+
+  /* ===== 题目页 ===== */
+  .quiz{display:none}
+  .quiz.active{display:block;animation:fadeIn 0.4s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+  .progress-bar{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-dim);
+    display:flex;justify-content:space-between;margin-bottom:14px;letter-spacing:0.1em;
+  }
+  .progress-bar .pct{color:var(--red)}
+  .progress-track{height:3px;background:var(--line);margin-bottom:48px;position:relative}
+  .progress-fill{height:100%;background:var(--red);transition:width 0.4s ease;position:relative}
+  .progress-fill::after{
+    content:"▲";position:absolute;right:-6px;top:-8px;font-size:10px;color:var(--red);
+  }
+
+  .q-num{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold);
+    letter-spacing:0.2em;margin-bottom:16px;
+  }
+  .q-title{
+    font-size:clamp(24px,4.2vw,38px);font-weight:900;line-height:1.35;
+    margin-bottom:44px;
+  }
+  .q-title .h{background:linear-gradient(180deg,transparent 65%,rgba(239,59,59,0.3) 65%);padding:0 4px}
+
+  .options{display:flex;flex-direction:column;gap:14px}
+  .opt{
+    background:var(--bg-2);border:1px solid var(--line);
+    padding:22px 26px;cursor:pointer;
+    display:flex;align-items:center;gap:20px;
+    transition:all 0.25s;font-family:inherit;color:inherit;text-align:left;width:100%;
+  }
+  .opt:hover{border-color:var(--red);transform:translateX(6px);background:#181e26}
+  .opt .tag{
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:14px;
+    width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+    background:var(--line);flex-shrink:0;
+  }
+  .opt:hover .tag{background:var(--red);color:#000}
+  .opt .txt{font-size:17px;line-height:1.5}
+
+  /* ===== 结果页 ===== */
+  .result{display:none}
+  .result.active{display:block;animation:fadeIn 0.5s ease}
+
+  .result-top{
+    display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start;
+    margin-bottom:40px;
+  }
+
+  /* 诊断书海报卡 */
+  .poster{
+    background:var(--paper);color:#1a1712;
+    border:1px solid #000;
+    padding:22px 22px 18px;position:relative;
+    font-family:'Noto Serif SC',serif;
+    box-shadow:8px 8px 0 rgba(0,0,0,0.3);
+    aspect-ratio:3/4.2;
+    display:flex;flex-direction:column;
+    overflow:hidden;
+  }
+  .poster::before{
+    content:"";position:absolute;inset:6px;border:1px solid rgba(0,0,0,0.2);pointer-events:none;
+  }
+  .poster-head{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    padding-bottom:10px;border-bottom:1px solid #000;
+    font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.15em;
+    text-transform:uppercase;
+  }
+  .poster-head .brand{font-weight:700;font-size:10px;letter-spacing:0.25em}
+  .poster-head .no{opacity:0.7}
+  .poster-subhead{
+    margin-top:10px;font-family:'ZCOOL QingKe HuangYou',serif;
+    font-size:14px;text-align:center;letter-spacing:0.3em;
+    background:#1a1712;color:var(--paper);padding:4px 0;
+  }
+
+  .poster-code{
+    font-family:'Oswald','JetBrains Mono',monospace;font-weight:700;
+    font-size:64px;line-height:0.95;text-align:center;
+    margin-top:22px;letter-spacing:-0.02em;
+    color:var(--poster-accent,#b83030);
+    text-shadow:3px 3px 0 rgba(0,0,0,0.08);
+  }
+  .poster-name{
+    font-family:'ZCOOL QingKe HuangYou',serif;font-size:30px;
+    text-align:center;margin-top:4px;letter-spacing:0.08em;
+    color:#1a1712;
+  }
+
+  .poster-art{
+    flex:1;margin:14px 4px 6px;
+    background:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    position:relative;min-height:100px;overflow:hidden;
+  }
+  .poster-art .emoji{font-size:60px;line-height:1}
+  .poster-art .avatar{width:100%;height:100%;object-fit:contain;display:block}
+  .poster-art .note{
+    position:absolute;bottom:4px;right:6px;
+    font-family:'JetBrains Mono',monospace;font-size:8px;
+    color:rgba(0,0,0,0.35);letter-spacing:0.1em;
+    background:rgba(255,255,255,0.7);padding:1px 4px;
+  }
+
+  .poster-foot{
+    margin-top:10px;padding-top:10px;border-top:1px solid #000;
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:'JetBrains Mono',monospace;font-size:9px;
+    letter-spacing:0.1em;
+  }
+  .poster-foot .doc{color:#1a1712}
+  .poster-foot .date{opacity:0.7}
+
+  /* 戳印 */
+  .stamp{
+    position:absolute;right:18px;bottom:58px;
+    width:72px;height:72px;border:2px solid var(--stamp);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    transform:rotate(-16deg);opacity:0.82;
+    font-family:'ZCOOL QingKe HuangYou',serif;
+    color:var(--stamp);font-size:12px;line-height:1.15;text-align:center;
+    letter-spacing:0.05em;
+    pointer-events:none;
+  }
+  .stamp::before{
+    content:"";position:absolute;inset:4px;border:1px solid var(--stamp);border-radius:50%;
+  }
+  .stamp span{position:relative;z-index:1;padding:0 4px}
+
+  /* 右侧信息 */
+  .info-kicker{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-dim);
+    letter-spacing:0.3em;margin-bottom:12px;
+  }
+  .info-code{
+    font-family:'Oswald','JetBrains Mono',monospace;
+    font-size:clamp(48px,9vw,88px);font-weight:700;line-height:0.9;
+    color:var(--gold);letter-spacing:0.02em;margin-bottom:8px;
+  }
+  .info-name{
+    font-family:'ZCOOL QingKe HuangYou',serif;
+    font-size:clamp(40px,7vw,64px);line-height:1.05;margin-bottom:24px;color:var(--red);
+  }
+  .info-tagline{
+    font-size:clamp(18px,2.5vw,22px);line-height:1.7;color:var(--ink);
+    padding:16px 20px;border-left:3px solid var(--red);
+    background:rgba(239,59,59,0.05);font-weight:700;margin-bottom:20px;
+  }
+  .info-match{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:10px 16px;border:1px solid var(--gold);
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--gold);letter-spacing:0.15em;
+  }
+  .info-match .dot{width:8px;height:8px;background:var(--gold);border-radius:50%;animation:blink 1.5s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+  /* 诊断陈述 */
+  .diagnosis{
+    margin-top:20px;padding:28px 32px;
+    background:var(--bg-2);border:1px solid var(--line);
+    position:relative;
+  }
+  .diagnosis::before{
+    content:"";position:absolute;top:-1px;left:-1px;width:60px;height:3px;background:var(--red);
+  }
+  .diagnosis h3{
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--red);letter-spacing:0.3em;margin-bottom:20px;
+  }
+  .diagnosis p{
+    font-size:17px;line-height:2;color:var(--ink);
+  }
+  .diagnosis p + p{margin-top:14px}
+  .diagnosis .pair{
+    display:grid;grid-template-columns:auto 1fr;gap:10px 18px;
+    margin:16px 0;padding:16px 20px;
+    background:rgba(0,0,0,0.25);border-left:2px solid var(--gold);
+    font-size:16px;line-height:1.7;
+  }
+  .diagnosis .pair .mouth{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;letter-spacing:0.1em;padding-top:3px;white-space:nowrap}
+  .diagnosis .pair .hand{color:var(--red);font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;letter-spacing:0.1em;padding-top:3px;white-space:nowrap}
+  .diagnosis .pair .txt{color:var(--ink)}
+
+  /* 维度条 */
+  .dims{
+    margin-top:20px;padding:28px 32px;
+    background:var(--bg-2);border:1px solid var(--line);
+  }
+  .dims h3{
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--gold);letter-spacing:0.3em;margin-bottom:24px;
+  }
+  .dim-row{margin-bottom:18px}
+  .dim-row:last-child{margin-bottom:0}
+  .dim-row .lbl{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--ink-dim);margin-bottom:8px;letter-spacing:0.1em;
+  }
+  .dim-row .lbl .left{color:var(--ink)}
+  .dim-row .lbl .win{color:var(--red);font-weight:700}
+  .dim-row .bar{
+    height:24px;background:var(--line);position:relative;display:flex;
+    font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;
+  }
+  .dim-row .bar .seg{display:flex;align-items:center;padding:0 10px;transition:width 0.8s ease}
+  .dim-row .bar .seg.l{background:var(--red);color:#000;justify-content:flex-start}
+  .dim-row .bar .seg.r{background:rgba(255,255,255,0.1);color:var(--ink-dim);justify-content:flex-end;flex:1}
+  .dim-row .bar .seg.r.winning{background:var(--green);color:#000}
+
+  .notice{
+    margin-top:20px;padding:20px 24px;
+    background:transparent;border:1px dashed var(--line);
+    font-family:'JetBrains Mono',monospace;font-size:11px;
+    color:var(--ink-dim);line-height:2;letter-spacing:0.05em;
+  }
+  .notice .h{color:var(--gold);margin-right:8px}
+
+  .actions{
+    margin-top:32px;display:flex;gap:14px;flex-wrap:wrap;
+  }
+  .btn{
+    background:transparent;color:var(--ink);border:1px solid var(--ink);
+    padding:16px 28px;font-family:'ZCOOL QingKe HuangYou',serif;font-size:18px;
+    cursor:pointer;letter-spacing:0.08em;transition:all 0.2s;
+  }
+  .btn:hover{background:var(--ink);color:var(--bg)}
+  .btn.primary{background:var(--red);border-color:var(--red);color:#000}
+  .btn.primary:hover{background:#ff5252}
+
+  .footer{
+    margin-top:80px;padding-top:24px;border-top:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-dim);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    letter-spacing:0.1em;
+  }
+
+  @media (max-width:720px){
+    .result-top{grid-template-columns:1fr;gap:24px}
+    .poster{max-width:320px;margin:0 auto;width:100%}
+    .masthead{font-size:10px}
+    .wrap{padding:24px 18px 60px}
+    .diagnosis,.dims{padding:22px 20px}
+    .diagnosis .pair{padding:14px 16px;grid-template-columns:1fr;gap:4px}
+    .diagnosis .pair .mouth,.diagnosis .pair .hand{padding-top:8px}
+  }
+</style>
+
+  </head>
+<body>
+
+<div class="ticker">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<div class="wrap">
+
+  <div class="masthead">
+    <span>NO.7528</span>
+    <span class="mid">股民精神科门诊</span>
+    <span id="today-date">2026.04.16</span>
+  </div>
+
+  <!-- 开始页 -->
+  <section class="hero" id="hero">
+    <div class="kicker">A-SHARE SILLY BRAIN TYPE INDICATOR</div>
+    <h1>
+      <span class="mbti">MBTI 过时了</span>
+      <span class="sbti">你在股市里<br>是哪种 <span class="sb">SB</span>？</span>
+    </h1>
+    <p class="q">
+      12 道题，4 个维度，<span class="h">16 种股民人格</span>。<br>
+      测完你就知道自己在哪一档——可能比看账户还扎心。
+    </p>
+    <button class="start-btn" onclick="startQuiz()">
+      开始验伤 <span class="arrow">→</span>
+    </button>
+    <p class="disclaimer">
+      // 娱乐向测试，不构成任何投资建议<br>
+      // 股市有风险，入市需谨慎。韭菜没有春天。
+    </p>
+  </section>
+
+  <!-- 题目页 -->
+  <section class="quiz" id="quiz">
+    <div class="progress-bar">
+      <span>QUESTION <span id="q-index">01</span> / 12</span>
+      <span class="pct" id="q-pct">8%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:8%"></div></div>
+
+    <div class="q-num" id="q-dim">DIM 01 · 入场时机</div>
+    <h2 class="q-title" id="q-title"></h2>
+    <div class="options" id="options"></div>
+  </section>
+
+  <!-- 结果页 -->
+  <section class="result" id="result">
+
+    <div class="result-top">
+      <div class="poster" id="poster">
+        <div class="poster-head">
+          <span class="brand">A股韭菜 / 精神科</span>
+          <span class="no" id="poster-no">NO.0000</span>
+        </div>
+        <div class="poster-subhead">股民人格诊断书</div>
+
+        <div class="poster-code" id="poster-code">ZZZZ</div>
+        <div class="poster-name" id="poster-name">装死户</div>
+
+        <div class="poster-art">
+          <img class="avatar" id="poster-avatar" alt="" />
+          <div class="emoji" id="poster-emoji" style="display:none">💀</div>
+          <div class="note">// AI 生成 · 持续迭代</div>
+        </div>
+
+        <div class="poster-foot">
+          <span class="doc">主治医生 / DR. A股</span>
+          <span class="date" id="poster-date">2026.04.16</span>
+        </div>
+
+        <div class="stamp"><span>韭菜<br>认证</span></div>
+      </div>
+
+      <div>
+        <div class="info-kicker" id="info-kicker">YOUR STOCK-TRADER DIAGNOSIS</div>
+        <div class="info-code" id="info-code">ZZZZ</div>
+        <div class="info-name" id="info-name">装死户</div>
+        <div class="info-tagline" id="info-tagline">浮亏不是亏，不卖永远赚。</div>
+        <div class="info-match"><span class="dot"></span>匹配度 <span id="info-match-pct">82</span>%</div>
+      </div>
+    </div>
+
+    <div class="diagnosis">
+      <h3>// 病情陈述</h3>
+      <div id="diagnosis-body"></div>
+    </div>
+
+    <div class="dims">
+      <h3>// 症状指标</h3>
+      <div id="dim-list"></div>
+    </div>
+
+    <div class="notice">
+      <span class="h">※ 友情提示：</span>本测试仅供娱乐，别拿它当诊断、选股、相亲、劝退、算命或人生判决书。股市有风险，梭哈需谨慎；分析有盲点，割肉需果断。<br>
+      <span class="h">※ 深度报告：</span>以上结论由一台从未赚过钱的 AI 股民生成，准确率仅供参考。如有雷同，说明您账户里的票确实不太行。
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" onclick="savePoster()" id="save-btn">保存海报 ↓</button>
+      <button class="btn" onclick="copyResult()" id="copy-btn">复制文案</button>
+      <button class="btn" onclick="restart()">再验一次</button>
+    </div>
+  </section>
+
+  <div class="footer">
+    <span>© STOCK-SBTI · 娱乐向</span>
+    <span>MADE WITH <span style="color:var(--red)">▲</span> FOR 韭菜们</span>
+  </div>
+</div>
+
+<script>
+const tickerData=[
+  ['茅台','1682.30','+2.14'],['宁德时代','238.50','-1.02'],['比亚迪','312.80','+3.45'],
+  ['中国平安','48.22','-0.38'],['招商银行','37.15','+1.20'],['五粮液','152.40','-2.15'],
+  ['东方财富','12.88','+5.22'],['立讯精密','28.60','-1.88'],['隆基绿能','21.30','-3.15'],
+  ['药明康德','55.20','+0.45'],['海天味业','41.70','-1.25'],['中国中免','68.90','+2.88'],
+  ['万科A','7.15','-0.85'],['格力电器','32.40','+1.12'],['京东方A','4.18','-2.32'],
+];
+(function(){
+  let html='';
+  for(let i=0;i<3;i++){
+    tickerData.forEach(([n,p,c])=>{
+      const up=parseFloat(c)>=0;
+      html+=`<span>${n} <strong style="color:var(--ink)">${p}</strong> <span class="${up?'up':'down'}">${c}%</span></span>`;
+    });
+  }
+  document.getElementById('ticker-track').innerHTML=html;
+  const d=new Date();
+  const ds=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+  document.getElementById('today-date').textContent=ds;
+  document.getElementById('poster-date').textContent=ds;
+})();
+
+const questions=[
+  {dim:'01 · 入场时机',q:'股票群里有人晒【<span class="h">7 连板</span>】截图，配文"明天继续"——你：',
+   a:'追！强者恒强，别人富我不能穷',b:'不碰，群里开始发就是最后一棒',kA:'M',kB:'B'},
+  {dim:'01 · 入场时机',q:'打开账户，<span class="h">"-30%"</span> 四个字刺眼得像爹妈签字——你：',
+   a:'割了，死人不能陪葬',b:'加仓，便宜又不犯法',kA:'M',kB:'B'},
+  {dim:'01 · 入场时机',q:'下面哪句更能让你<span class="h">半夜爬起来加自选</span>？',
+   a:'"趋势为王，一路向北，谁追谁赢"',b:'"别人恐惧我贪婪，跌停是馈赠"',kA:'M',kB:'B'},
+
+  {dim:'02 · 分析方式',q:'手指悬在"买入"按钮上，你<span class="h">最后看一眼</span>的是：',
+   a:'这票的 K 线、量能、MACD',b:'这公司的年报、PE、行业地位',kA:'T',kB:'F'},
+  {dim:'02 · 分析方式',q:'深夜 11 点你还醒着，在研究：',
+   a:'这只票的<span class="h">量价关系</span>到底在暗示什么',b:'财报附注第 83 页那笔<span class="h">可疑的应收账款</span>',kA:'T',kB:'F'},
+  {dim:'02 · 分析方式',q:'你手机里<span class="h">最上瘾</span>的 App 是：',
+   a:'看盘软件 / 分时图 / 龙虎榜',b:'雪球 / 东财讨论区 / 研报 App',kA:'T',kB:'F'},
+
+  {dim:'03 · 持有周期',q:'你理想中的持股周期，更像：',
+   a:'相亲现场——<span class="h">看对眼就上</span>，不合适下周换',b:'种棵树——<span class="h">种下去</span>，十年后回来看',kA:'S',kB:'L'},
+  {dim:'03 · 持有周期',q:'一只你盯了很久的票，最近<span class="h">已经翻倍</span>——你：',
+   a:'算了，追高不如再找一只',b:'买！好公司什么时候上车都不晚',kA:'S',kB:'L'},
+  {dim:'03 · 持有周期',q:'手里的票<span class="h">躺平三个月</span>毫无动静，你：',
+   a:'换，浪费青春就是犯罪',b:'好饭不怕晚，再等等',kA:'S',kB:'L'},
+
+  {dim:'04 · 仓位风格',q:'遇到一只让你<span class="h">失眠的票</span>，你会：',
+   a:'梭哈，大不了重新打工',b:'买三五只配套，互相打气',kA:'A',kB:'D'},
+  {dim:'04 · 仓位风格',q:'你账户里的<span class="h">持仓数量</span>通常是：',
+   a:'1-2 只，All in 才是真男人',b:'5 只以上，多子多福',kA:'A',kB:'D'},
+  {dim:'04 · 仓位风格',q:'对"鸡蛋不要放一个篮子"这句话，你：',
+   a:'分散是给<span class="h">弱者的安慰奖</span>',b:'说得对，活着才有下一局',kA:'A',kB:'D'},
+];
+
+// 彩蛋题 - 触发隐藏人格 CULT
+const bonusQ={dim:'BONUS · 附加题',q:'最后一题：你是否在<span class="h">股票群里教过别人炒股</span>？',
+  opts:[
+    {label:'A',txt:'没有，我自己都不太会',trigger:false},
+    {label:'B',txt:'偶尔指点同事，但他们基本不听',trigger:false},
+    {label:'C',txt:'经常——毕竟关系好的不能不管',trigger:false},
+    {label:'D',txt:'我管的就是一个几十人的仓位群',trigger:true},
+  ]};
+
+const types={
+  MTSA:{code:'FOMO',name:'追高侠',emoji:'🔥',color:'#d93838',
+    tag:'买在山顶，站得最高。',
+    diag:[
+      {type:'p',text:'恭喜您，FOMO 追高侠——A 股最稳定的"接力跑最后一棒"KPI 执行人。'},
+      {type:'pair',rows:[
+        ['嘴上：','强者恒强，趋势为王。','手上：','七个涨停后进场。'],
+        ['嘴上：','主力还没出货。','手上：','主力刚刚就是出给你的。'],
+        ['嘴上：','这波至少翻倍。','手上：','翻倍了，股价翻它爷爷一倍跌回来。'],
+      ]},
+      {type:'p',text:'你不怕追高，只怕没追上。你不是在炒股，你是在参加 A 股每日"接力跑"决赛——而且永远最后一棒。'}
+    ]},
+  MTSD:{code:'SWING',name:'勤奋韭',emoji:'🌾',color:'#3e8f4a',
+    tag:'每天换三只，每年跑输大盘。',
+    diag:[
+      {type:'p',text:'恭喜您，SWING 勤奋韭——A 股最勤劳的一届，也是亏得最努力的一届。'},
+      {type:'pair',rows:[
+        ['嘴上：','我在做波段。','手上：','做成了短线。'],
+        ['嘴上：','我在做短线。','手上：','做成了套牢。'],
+        ['嘴上：','我要分散风险。','手上：','20 只票一起阴跌，确实挺分散。'],
+      ]},
+      {type:'p',text:'你一天看盘 8 小时，一周换手 100%，一年给券商贡献三位数手续费，然后发现指数涨了 20% 而你跌了 15%。你的勤奋是真的，只是用错了地方。'}
+    ]},
+  MTLA:{code:'HODL',name:'死拿户',emoji:'🗿',color:'#7a6a4a',
+    tag:'死多头不死，只是被埋久点。',
+    diag:[
+      {type:'p',text:'恭喜您，HODL 死拿户——A 股最坚定的"信仰守门员"。'},
+      {type:'pair',rows:[
+        ['嘴上：','长期趋势没变。','手上：','5000 点买的，3000 点还拿着。'],
+        ['嘴上：','调整是健康的。','手上：','调了三年没恢复。'],
+        ['嘴上：','我看的是月线。','手上：','月线都已经画成尸检报告了。'],
+      ]},
+      {type:'p',text:'你的账户不是投资组合，是股票博物馆——每一只都保存完好，岁月静好。唯一不静好的是你的资金利用率。'}
+    ]},
+  MTLD:{code:'TREND',name:'追势徒',emoji:'📈',color:'#c85c7e',
+    tag:'趋势还在，趋势还在——然后趋势就没了。',
+    diag:[
+      {type:'p',text:'恭喜您，TREND 追势徒——自诩"专业派"的半吊子技术分析师。'},
+      {type:'pair',rows:[
+        ['嘴上：','均线金叉了。','手上：','金叉完就死叉。'],
+        ['嘴上：','MACD 底背离。','手上：','底下还有一个底。'],
+        ['嘴上：','我做趋势不做短线。','手上：','趋势一破立刻认错（第二天立刻反弹）。'],
+      ]},
+      {type:'p',text:'你分散配置是对的，追趋势也是对的——问题是你追的不是趋势，是"已经走完的趋势尾巴"。你是最像理性投资者的非理性投资者。'}
+    ]},
+
+  MFSA:{code:'HYPE',name:'追风狗',emoji:'🌪️',color:'#ec8a3c',
+    tag:'风口过了，留下一地 KPI。',
+    diag:[
+      {type:'p',text:'恭喜您，HYPE 追风狗——A 股题材轮动的永动机。'},
+      {type:'pair',rows:[
+        ['嘴上：','这次 AI 跟之前不一样。','手上：','跟之前一模一样地被套。'],
+        ['嘴上：','机器人是未来十年主线。','手上：','主线走了，你还在路口等。'],
+        ['嘴上：','低空经济才刚开始。','手上：','起步完了，先跌 30%。'],
+      ]},
+      {type:'p',text:'你永远知道下一个风口是什么，但永远在风停后才进场。你不是追不上，你是追着追着自己变成了接盘素材。'}
+    ]},
+  MFSD:{code:'DREAM',name:'造梦人',emoji:'💭',color:'#7c5db8',
+    tag:'讲故事我第一，接最后一棒我也第一。',
+    diag:[
+      {type:'p',text:'恭喜您，DREAM 造梦人——股吧里最活跃的"民间研究员"。'},
+      {type:'pair',rows:[
+        ['嘴上：','公司要被大基金建仓。','手上：','建仓的是你自己。'],
+        ['嘴上：','年底业绩要爆。','手上：','爆的是公告预亏。'],
+        ['嘴上：','这赛道市场空间万亿。','手上：','你的持仓空间归零。'],
+      ]},
+      {type:'p',text:'你不是韭菜，你是自己给自己割的韭菜。别人讲故事骗你买，你讲故事骗自己买，然后一起被现实按在地上摩擦。'}
+    ]},
+  MFLA:{code:'BABA',name:'巴信徒',emoji:'🎩',color:'#b8892a',
+    tag:'我不是股东，我是合伙人（账户-80%）。',
+    diag:[
+      {type:'p',text:'恭喜您，BABA 巴信徒——巴菲特远在奥马哈，你近在 A 股。'},
+      {type:'pair',rows:[
+        ['嘴上：','我买的是公司，不是股票。','手上：','公司没事，股票腰斩。'],
+        ['嘴上：','下跌是更好的买入机会。','手上：','跌 30% 加仓，再跌 30% 再加，直到加无可加。'],
+        ['嘴上：','时间是好公司的朋友。','手上：','时间是你账户最好的敌人。'],
+      ]},
+      {type:'p',text:'你读过《聪明的投资者》，背得下所有巴菲特名言。但巴菲特没说过"满仓一只票拿十年"——这是你自己加的戏。'}
+    ]},
+  MFLD:{code:'NERD',name:'研报党',emoji:'📚',color:'#3a5f8e',
+    tag:'财报看了一百页，亏了都不知道为什么。',
+    diag:[
+      {type:'p',text:'恭喜您，NERD 研报党——A 股最有"学术精神"的一批。'},
+      {type:'pair',rows:[
+        ['嘴上：','DCF 模型算出合理估值 40 元。','手上：','现在跌到 25，还在跌。'],
+        ['嘴上：','行业 PE 均值 30 倍。','手上：','你的持仓 PE 变 60，因为 E 掉一半。'],
+        ['嘴上：','我做深度研究。','手上：','看了 200 份研报，跑输闭眼买指数。'],
+      ]},
+      {type:'p',text:'你的知识量超过 99% 的散户，你的收益率低于 80% 的散户。不是你不懂，是 A 股不按你懂的规则玩。'}
+    ]},
+
+  BTSA:{code:'DIP-R',name:'接刀人',emoji:'🔪',color:'#a03030',
+    tag:'下面，还有下面。',
+    diag:[
+      {type:'p',text:'恭喜您，DIP-R 接刀人——巴菲特粉丝里最勇的一批。'},
+      {type:'pair',rows:[
+        ['嘴上：','别人恐惧我贪婪。','手上：','别人跌停你满仓。'],
+        ['嘴上：','这是黄金坑。','手上：','是坑，但没到底。'],
+        ['嘴上：','技术上严重超跌。','手上：','超跌完还能再超跌。'],
+      ]},
+      {type:'p',text:'你坚信"跌多了总会涨回来"，直到你遇到了 ST 板块。你的勇气值得尊敬，你的止损按钮值得解冻。'}
+    ]},
+  BTSD:{code:'REKT',name:'博反弹',emoji:'💥',color:'#b86235',
+    tag:'反弹？反了个寂寞。',
+    diag:[
+      {type:'p',text:'恭喜您，REKT 博反弹——以为自己在做左侧，其实左侧还有左侧。'},
+      {type:'pair',rows:[
+        ['嘴上：','跌幅过深必有反弹。','手上：','反弹 3%，然后继续跌 15%。'],
+        ['嘴上：','我分散持仓控制风险。','手上：','十只一起阴跌，确实很分散。'],
+        ['嘴上：','均值回归是金融铁律。','手上：','A 股特色：均值可以向下修复。'],
+      ]},
+      {type:'p',text:'你不是不懂均值回归，你只是没算过 A 股的均值是一条持续下移的线。你的策略没错，用错了市场。'}
+    ]},
+  BTLA:{code:'ZZZZ',name:'装死户',emoji:'💀',color:'#3a3a42',
+    tag:'浮亏不是亏，不卖永远赚。',
+    diag:[
+      {type:'p',text:'恭喜您，ZZZZ 装死户——A 股生态链中最顽强的物种，绝种不了。'},
+      {type:'pair',rows:[
+        ['嘴上：','我是价值投资者。','手上：','账户浮亏 60% 不卖。'],
+        ['嘴上：','这只票基本面没变。','手上：','公司业绩预告都没看过。'],
+        ['嘴上：','长线持有穿越牛熊。','手上：','是你被套穿越了牛熊。'],
+      ]},
+      {type:'p',text:'你深谙"鸵鸟止盈止损法"：赚 3% 就抛，亏 30% 就拿。你的账户像一座冷宫，进去的票再也没出来过。你不是在投资，你是在给自己的错误决策办追悼会——每只票还都有单独的墓碑。'}
+    ]},
+  BTLD:{code:'WAIT-R',name:'等花人',emoji:'🌱',color:'#6a9550',
+    tag:'再等等，花总会开的（第三年了）。',
+    diag:[
+      {type:'p',text:'恭喜您，WAIT-R 等花人——A 股最有"园丁精神"的一届。'},
+      {type:'pair',rows:[
+        ['嘴上：','种子需要时间发芽。','手上：','发芽的是隔壁的票，你的还在土里。'],
+        ['嘴上：','价值总会被发现。','手上：','三年了，价值还没上线。'],
+        ['嘴上：','我有耐心。','手上：','确实有——活生生熬走了三轮牛市。'],
+      ]},
+      {type:'p',text:'你分散买了一堆"潜力股"，佛系等待花开。问题是你家园子里的种子，大多数根本不是花，是石头。你最大的优势是心态好，最大的劣势也是心态好——好到忽略了止损这件事。'}
+    ]},
+
+  BFSA:{code:'CIGAR',name:'烟蒂徒',emoji:'🚬',color:'#8a7035',
+    tag:'价值投资，价值蒸发。',
+    diag:[
+      {type:'p',text:'恭喜您，CIGAR 烟蒂徒——格雷厄姆的激进门徒，巴菲特早期的精神续作。'},
+      {type:'pair',rows:[
+        ['嘴上：','破净股是送钱。','手上：','送完之后还能破 0.5 倍净资产。'],
+        ['嘴上：','安全边际充足。','手上：','"安全边际"被戴帽变 ST。'],
+        ['嘴上：','低市盈率不会错。','手上：','PE 低，是因为 E 更低。'],
+      ]},
+      {type:'p',text:'你只买便宜货，而且越便宜越梭哈。你以为自己捡的是烟蒂，其实捡的是别人抽完扔尿池里的烟蒂。便宜有便宜的道理，尸体也有尸体的道理。'}
+    ]},
+  BFSD:{code:'DEAL',name:'打折党',emoji:'🏷️',color:'#a84040',
+    tag:'便宜又不烂的股，就像处女座——听说有，没见过。',
+    diag:[
+      {type:'p',text:'恭喜您，DEAL 打折党——超市阿姨级别的选股嗅觉，可惜股市不是超市。'},
+      {type:'pair',rows:[
+        ['嘴上：','我只买打折的。','手上：','打折品永远在打折（因为一直在跌）。'],
+        ['嘴上：','分散风险很重要。','手上：','五只低估股一起烂，分散得很成功。'],
+        ['嘴上：','我有安全边际。','手上：','安全边际被市场系统性击穿。'],
+      ]},
+      {type:'p',text:'你是最"理性"的一批，估值低就买，多只分散，纪律严明。唯一的问题是：你买的不是"被低估的好公司"，是"被正确定价的一般公司"。'}
+    ]},
+  BFLA:{code:'COPE',name:'信价徒',emoji:'🙏',color:'#a85c2a',
+    tag:'再跌就加，加到没钱为止。',
+    diag:[
+      {type:'p',text:'恭喜您，COPE 信价徒——中国版巴菲特候选人（候选了十年）。'},
+      {type:'pair',rows:[
+        ['嘴上：','我重仓的是未来十年最好的生意。','手上：','生意没事，股价腰斩再斩。'],
+        ['嘴上：','下跌就是上帝在打折卖给我。','手上：','上帝打完折还给你打了个骨折。'],
+        ['嘴上：','我拿到退休为止。','手上：','退休都要靠卖股票凑首付了。'],
+      ]},
+      {type:'p',text:'你比巴菲特更坚定——因为巴菲特会分散，你不会。满仓一只核心资产拿十年，对了就是传奇，错了就是教训。可惜你没告诉自己：大多数人写的都是教训。'}
+    ]},
+  BFLD:{code:'AMEN',name:'定投僧',emoji:'☸️',color:'#8a7440',
+    tag:'贪嗔痴我都没，就是穷。',
+    diag:[
+      {type:'p',text:'恭喜您，AMEN 定投僧——股民里的出家人，佛系之王。'},
+      {type:'pair',rows:[
+        ['嘴上：','我相信复利奇迹。','手上：','十年复利 = 白干。'],
+        ['嘴上：','定投微笑曲线。','手上：','笑得有点凄凉。'],
+        ['嘴上：','涨跌我都不慌。','手上：','也是因为仓位小到不值得慌。'],
+      ]},
+      {type:'p',text:'你是股民里最没有韭菜相的那种——没暴富梦，也没暴毙命，躺平着慢慢变富（或者慢慢变穷）。你最大的优点是心态好，最大的缺点是：在 A 股，慢慢来有时候等于慢慢死。'}
+    ]},
+
+  // ===== 隐藏人格 =====
+  CULT:{code:'CULT',name:'股神教主',emoji:'👑',color:'#8a5cbf',hidden:true,
+    tag:'涨是我预判的，跌是市场不讲武德。',
+    diag:[
+      {type:'p',text:'恭喜您，解锁隐藏人格 CULT 股神教主——传说中的"民间荐股大能"，A 股野生信仰之巅。'},
+      {type:'pair',rows:[
+        ['嘴上：','明天必涨。','手上：','明天必跌。'],
+        ['嘴上：','跟我上车，稳赚。','手上：','车没到站，你先下。'],
+        ['嘴上：','我早就说过了。','手上：','翻聊天记录，他从来没说过。'],
+        ['嘴上：','K 线是我的母语。','手上：','母语不通，沉默是金。'],
+      ]},
+      {type:'p',text:'你不是在炒股，你是在经营一个信仰。你的预测精准度不重要，你的语气自信最重要。涨了你出来认领，跌了你就改群名。群友换了三批，你还在。你教出来的徒弟，账户都比你惨——这就是大师的代价。'}
+    ]},
+};
+
+let cur=0;
+let scores={M:0,B:0,T:0,F:0,S:0,L:0,A:0,D:0};
+
+function startQuiz(){
+  document.getElementById('hero').style.display='none';
+  document.getElementById('quiz').classList.add('active');
+  cur=0;scores={M:0,B:0,T:0,F:0,S:0,L:0,A:0,D:0};
+  renderQ();
+}
+
+function renderQ(){
+  const q=questions[cur];
+  document.getElementById('q-index').textContent=String(cur+1).padStart(2,'0');
+  const pct=Math.round((cur+1)/questions.length*100);
+  document.getElementById('q-pct').textContent=pct+'%';
+  document.getElementById('progress-fill').style.width=pct+'%';
+  document.getElementById('q-dim').textContent='DIM '+q.dim;
+  document.getElementById('q-title').innerHTML=q.q;
+  const opts=document.getElementById('options');
+  opts.innerHTML='';
+  [['A',q.a,q.kA],['B',q.b,q.kB]].forEach(([tag,txt,key])=>{
+    const btn=document.createElement('button');
+    btn.className='opt';
+    btn.innerHTML=`<span class="tag">${tag}</span><span class="txt">${txt}</span>`;
+    btn.onclick=()=>choose(key);
+    opts.appendChild(btn);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function choose(key){
+  scores[key]++;
+  cur++;
+  if(cur<questions.length) renderQ();
+  else renderBonus();
+}
+
+// 彩蛋题渲染
+let cultTriggered=false;
+function renderBonus(){
+  cultTriggered=false;
+  document.getElementById('q-index').textContent='13';
+  document.getElementById('q-pct').textContent='100%';
+  document.getElementById('progress-fill').style.width='100%';
+  const dimEl=document.getElementById('q-dim');
+  dimEl.innerHTML='🔒 '+bonusQ.dim;
+  dimEl.style.color='var(--gold)';
+  document.getElementById('q-title').innerHTML=bonusQ.q;
+  const opts=document.getElementById('options');
+  opts.innerHTML='';
+  bonusQ.opts.forEach(o=>{
+    const btn=document.createElement('button');
+    btn.className='opt';
+    btn.innerHTML=`<span class="tag">${o.label}</span><span class="txt">${o.txt}</span>`;
+    btn.onclick=()=>{
+      if(o.trigger) cultTriggered=true;
+      showResult();
+    };
+    opts.appendChild(btn);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showResult(){
+  document.getElementById('quiz').classList.remove('active');
+  document.getElementById('result').classList.add('active');
+
+  const code=
+    (scores.M>=scores.B?'M':'B')+
+    (scores.T>=scores.F?'T':'F')+
+    (scores.S>=scores.L?'S':'L')+
+    (scores.A>=scores.D?'A':'D');
+  const t=cultTriggered?types.CULT:types[code];
+
+  const poster=document.getElementById('poster');
+  poster.style.setProperty('--poster-accent',t.color);
+  document.getElementById('poster-code').textContent=t.code;
+  document.getElementById('poster-name').textContent=t.name;
+
+  // 线上单文件发布默认不依赖本地 images 目录，直接使用内置符号。
+  const imgEl=document.getElementById('poster-avatar');
+  const emojiEl=document.getElementById('poster-emoji');
+  imgEl.removeAttribute('src');
+  imgEl.style.display='none';
+  emojiEl.style.display='block';
+  emojiEl.textContent=t.emoji;
+
+  document.getElementById('poster-no').textContent='NO.'+String(Math.floor(1000+Math.random()*8999));
+
+  document.getElementById('info-code').textContent=t.code;
+  document.getElementById('info-name').textContent=t.name;
+  document.getElementById('info-tagline').textContent=t.tag;
+
+  const spread=[
+    Math.abs(scores.M-scores.B),
+    Math.abs(scores.T-scores.F),
+    Math.abs(scores.S-scores.L),
+    Math.abs(scores.A-scores.D),
+  ].reduce((a,b)=>a+b,0);
+  const matchPct=cultTriggered?99:(60+Math.round(spread/12*38));
+  document.getElementById('info-match-pct').textContent=matchPct;
+
+  // 隐藏人格：右侧信息区加徽章
+  const kicker=document.getElementById('info-kicker');
+  if(cultTriggered){
+    kicker.innerHTML='🔒 HIDDEN TYPE · 隐藏结局（稀有度 &lt;1%）';
+    kicker.style.color='var(--gold)';
+  } else {
+    kicker.innerHTML='YOUR STOCK-TRADER DIAGNOSIS';
+    kicker.style.color='';
+  }
+
+  const dbody=document.getElementById('diagnosis-body');
+  dbody.innerHTML='';
+  t.diag.forEach(block=>{
+    if(block.type==='p'){
+      const p=document.createElement('p');p.textContent=block.text;dbody.appendChild(p);
+    } else if(block.type==='pair'){
+      const wrap=document.createElement('div');wrap.className='pair';
+      block.rows.forEach(r=>{
+        const m=document.createElement('div');m.className='mouth';m.textContent=r[0];
+        const mt=document.createElement('div');mt.className='txt';mt.textContent=r[1];
+        const h=document.createElement('div');h.className='hand';h.textContent=r[2];
+        const ht=document.createElement('div');ht.className='txt';ht.textContent=r[3];
+        wrap.appendChild(m);wrap.appendChild(mt);
+        wrap.appendChild(h);wrap.appendChild(ht);
+      });
+      dbody.appendChild(wrap);
+    }
+  });
+
+  const dimList=document.getElementById('dim-list');
+  const pairs=[
+    ['入场时机','M','B','追涨','抄底'],
+    ['分析方式','T','F','技术','基本面'],
+    ['持有周期','S','L','短线','长线'],
+    ['仓位风格','A','D','梭哈','分散'],
+  ];
+  dimList.innerHTML='';
+  pairs.forEach(([label,k1,k2,n1,n2])=>{
+    const total=scores[k1]+scores[k2];
+    const lp=Math.round(scores[k1]/total*100);
+    const rp=100-lp;
+    const winLeft=scores[k1]>=scores[k2];
+    const row=document.createElement('div');row.className='dim-row';
+    row.innerHTML=`
+      <div class="lbl">
+        <span class="left">${label}</span>
+        <span>${winLeft?'<span class="win">▶ '+n1+'</span>':n1} / ${!winLeft?'<span class="win">'+n2+' ◀</span>':n2}</span>
+      </div>
+      <div class="bar">
+        <div class="seg l" style="width:${lp}%">${lp}%</div>
+        <div class="seg r ${!winLeft?'winning':''}" style="width:${rp}%">${rp}%</div>
+      </div>`;
+    dimList.appendChild(row);
+  });
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function restart(){
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('hero').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+async function savePoster(){
+  const btn=document.getElementById('save-btn');
+  const orig=btn.textContent;
+  if(typeof html2canvas==='undefined'){
+    btn.textContent='保存组件加载失败';
+    setTimeout(()=>{btn.textContent=orig;},2000);
+    return;
+  }
+  btn.textContent='生成中...';btn.disabled=true;
+  try{
+    // 等一下字体和动画稳定
+    await new Promise(r=>setTimeout(r,100));
+    const poster=document.getElementById('poster');
+    const canvas=await html2canvas(poster,{
+      scale:2,
+      backgroundColor:'#f2ead7',
+      useCORS:true,
+      allowTaint:true,
+      logging:false,
+    });
+    const code=document.getElementById('poster-code').textContent;
+    const name=document.getElementById('poster-name').textContent;
+    canvas.toBlob(blob=>{
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;
+      a.download=`股民SBTI-${code}-${name}.png`;
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      btn.textContent='已保存 ✓';
+      setTimeout(()=>{btn.textContent=orig;btn.disabled=false;},2000);
+    },'image/png');
+  }catch(e){
+    console.error(e);
+    btn.textContent='生成失败，重试';
+    setTimeout(()=>{btn.textContent=orig;btn.disabled=false;},2000);
+  }
+}
+
+function copyResult(){
+  const code=document.getElementById('info-code').textContent;
+  const name=document.getElementById('info-name').textContent;
+  const tag=document.getElementById('info-tagline').textContent;
+  const txt=`股民SBTI 诊断结果：${code} · ${name}\n"${tag}"\n\n你呢？你在股市里是哪种 SB？→ 股民SBTI`;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const btn=document.getElementById('copy-btn');
+    const orig=btn.textContent;
+    btn.textContent='已复制 ✓';
+    setTimeout(()=>btn.textContent=orig,2000);
+  }).catch(()=>alert(txt));
+}
+</script>
+
+</body>
+</html>
